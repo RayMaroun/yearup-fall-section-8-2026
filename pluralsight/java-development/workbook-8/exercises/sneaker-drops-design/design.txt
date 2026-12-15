@@ -1,0 +1,41 @@
+Sneaker Drops API, the design
+
+
+The five operations
+
+GET     /sneakers       ->  200
+GET     /sneakers/5     ->  200
+POST    /sneakers       ->  201
+PUT     /sneakers/5     ->  200
+DELETE  /sneakers/5     ->  204
+
+
+The rows that fail
+
+A sneaker id that does not exist
+GET     /sneakers/999   ->  404
+PUT     /sneakers/999   ->  404
+DELETE  /sneakers/999   ->  404
+
+A body that is not valid JSON
+POST    /sneakers       ->  400
+PUT     /sneakers/5     ->  400
+
+A new sneaker with a blank model
+POST    /sneakers       ->  400
+
+
+Searching
+
+By brand
+GET     /sneakers?brand=Nike                    ->  200
+
+By price
+GET     /sneakers?maxPrice=150                  ->  200
+GET     /sneakers?minPrice=100&maxPrice=150     ->  200
+
+Brand and price together
+GET     /sneakers?brand=Nike&maxPrice=150       ->  200
+
+The sneakers of brand 3
+GET     /brands/3/sneakers                      ->  200

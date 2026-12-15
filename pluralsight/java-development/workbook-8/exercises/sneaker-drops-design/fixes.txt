@@ -1,0 +1,24 @@
+What was fixed in fixed.json
+
+1. Single quotes -> double quotes
+   broken:  { 'title': 'Minecraft', 'price': 29.99 }
+   fixed:   { "title": "Minecraft", "price": 29.99 }
+
+2. The key title had no quotes -> "title"
+   broken:  { title: "Portal 2", "price": 9.99 }
+   fixed:   { "title": "Portal 2", "price": 9.99 }
+
+3. A comma after the last pair -> removed
+   broken:  { "title": "Elden Ring", "price": 59.99, }
+   fixed:   { "title": "Elden Ring", "price": 59.99 }
+
+4. No comma between the two pairs -> added
+   broken:  { "title": "Rocket League" "price": 0.00 }
+   fixed:   { "title": "Rocket League", "price": 0.00 }
+
+5. The price was text -> a number
+   broken:  { "title": "Overcooked 2", "price": "24.99" }
+   fixed:   { "title": "Overcooked 2", "price": 24.99 }
+   This one was valid JSON. Only the kind of value was wrong.
+
+JSON has no comments, so these notes cannot go inside the .json file.

@@ -1,0 +1,34 @@
+[
+  {
+    "brandId": 1,
+    "name": "Nike",
+    "headquarters": {
+      "city": "Beaverton",
+      "country": "United States"
+    }
+  },
+  {
+    "brandId": 2,
+    "name": "Lacoste",
+    "headquarters": {
+      "city": "Paris",
+      "country": "France"
+    }
+  },
+  {
+    "brandId": 3,
+    "name": "New Balance",
+    "headquarters": {
+      "city": "Boston",
+      "country": "United States"
+    }
+  },
+  {
+    "brandId": 4,
+    "name": "Fila",
+    "headquarters": {
+      "city": "Seoul",
+      "country": "South Korea"
+    }
+  }
+]

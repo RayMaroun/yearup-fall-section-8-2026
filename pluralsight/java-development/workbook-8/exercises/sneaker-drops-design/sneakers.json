@@ -1,0 +1,32 @@
+[
+  {
+    "sneakerId": 1,
+    "brand": "Nike",
+    "model": "Air Max 90",
+    "price": 130.00
+  },
+  {
+    "sneakerId": 2,
+    "brand": "Nike",
+    "model": "Air Jordan 1 High",
+    "price": 180.00
+  },
+  {
+    "sneakerId": 3,
+    "brand": "Lacoste",
+    "model": "Carnaby",
+    "price": 100.00
+  },
+  {
+    "sneakerId": 4,
+    "brand": "New Balance",
+    "model": "990",
+    "price": 200.00
+  },
+  {
+    "sneakerId": 5,
+    "brand": "Fila",
+    "model": "Disruptor",
+    "price": 150.00
+  }
+]
