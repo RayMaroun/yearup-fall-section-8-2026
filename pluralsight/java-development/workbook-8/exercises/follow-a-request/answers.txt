@@ -1,0 +1,90 @@
+Exercise 1: Follow a Request
+
+Your numbers will be different. What matters is the shape of each answer.
+
+
+1. Three sites and their IP addresses
+
+google.com       142.251.16.138
+github.com       140.82.121.3
+wikipedia.org    185.15.58.224
+
+
+2. From the name to the program, for https://wikipedia.org
+
+Step 1, the name:        I type wikipedia.org. People use names, machines need numbers.
+Step 2, DNS:             my computer asks a DNS server: what is the IP address of wikipedia.org?
+Step 3, the IP address:  DNS answers 185.15.58.224. The request is sent to that machine.
+Step 4, the port:        no port is written and the protocol is https, so it is port 443.
+Step 5, the program:     the web server listening on port 443 receives the request and answers.
+
+
+3. Five addresses taken apart
+
+http://localhost:8080/games/7
+  protocol       http
+  host           localhost
+  port           8080
+  path           /games/7
+  query string   none
+
+https://store.example.com/games
+  protocol       https
+  host           store.example.com
+  port           443 (not written, the usual one for https)
+  path           /games
+  query string   none
+
+http://localhost:3000/games?genre=Action
+  protocol       http
+  host           localhost
+  port           3000
+  path           /games
+  query string   genre=Action
+
+https://api.example.com:8443/games?maxPrice=20&multiplayer=true
+  protocol       https
+  host           api.example.com
+  port           8443
+  path           /games
+  query string   maxPrice=20&multiplayer=true
+
+http://10.0.0.15:8080/studios/3/games
+  protocol       http
+  host           10.0.0.15 (an IP address can be the host)
+  port           8080
+  path           /studios/3/games
+  query string   none
+
+
+4. Eight requests to the bookstore
+
+Five that work
+  Read all the books     GET    /books      no body                        200
+  Read book 5            GET    /books/5    no body                        200
+  Create a book          POST   /books      body: the new book             201
+  Replace book 5         PUT    /books/5    body: the full new version     200
+  Remove book 5          DELETE /books/5    no body                        204
+
+Three that fail
+  A book that does not exist       GET    /books/999   no body                           404
+  A body the server cannot read    POST   /books       body: JSON with a mistake in it   400
+  A method the address refuses     POST   /books/5     body: a book                      405
+
+Another answer for the last one: DELETE /books. The address exists, but nobody
+removes the whole collection with one request.
+
+
+5. Which ones can be sent twice?
+
+  GET /books        yes. A GET only reads.
+  GET /books/5      yes. A GET only reads.
+  GET /books/999    yes. It reads nothing and answers 404 every time.
+  PUT /books/5      yes. The second PUT writes the same values again. Book 5 ends the same.
+  DELETE /books/5   yes. After the first one book 5 is gone. The second one answers 404
+                    and removes nothing more.
+  POST /books       no. Every POST that works creates one more book, with a new id.
+                    Sent twice, there are two books.
+
+The two POST requests that failed changed nothing, because the server refused them.
+They are still POST requests: once the mistake is repaired, each send creates a book.
