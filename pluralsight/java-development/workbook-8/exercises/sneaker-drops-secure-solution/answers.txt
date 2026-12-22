@@ -1,0 +1,24 @@
+Exercise 10 | Lock It
+
+3.
+The payload of the token, read at jwt.io:
+{"sub": "nadia", "auth": "ROLE_USER,FACTOR_PASSWORD", "exp": 1797205051}
+"sub" (subject) is the username: nadia.
+"auth" holds the role: ROLE_USER. FACTOR_PASSWORD is added by Spring Security: it records that
+this user logged in with a password.
+
+4.
+Without any rule, anyone who can reach the API can add sneakers without logging in, and change
+or delete them too.
+
+15.
+The role is written inside the token when you log in. The old token was made while nadia was a
+USER, so it still says ROLE_USER, whatever the table says now. Only a new login gives a token
+that says ROLE_ADMIN.
+
+18.
+401 Unauthorized. The signature (the third part) was made from the original header and payload
+with the server's secret key. Change one letter and the signature no longer matches, so the
+server ignores the token and the request goes on as if it had no token at all. POST /sneakers
+needs a login, so it answers 401. A public GET with the same changed token still answers 200:
+nobody needs a token there.
